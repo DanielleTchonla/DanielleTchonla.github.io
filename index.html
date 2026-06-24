@@ -1,10 +1,416 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Hello Toastmasters!</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Danielle Felix — Cloud & AI Security Engineer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0A0E1A;
+      --surface:   #111827;
+      --border:    #1E2D45;
+      --accent:    #00C2FF;
+      --accent2:   #7B61FF;
+      --text:      #E8EDF5;
+      --muted:     #7A8BA0;
+      --tag-bg:    #0D1F35;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.1rem 2.5rem;
+      background: rgba(10,14,26,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700; font-size: 1.1rem;
+      color: var(--accent); letter-spacing: 0.01em;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none;
+      font-size: 0.9rem; font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 7rem 2.5rem 4rem;
+      max-width: 1100px; margin: 0 auto;
+      position: relative;
+    }
+    .hero-content { max-width: 680px; }
+    .hero-eyebrow {
+      font-size: 0.8rem; font-weight: 500; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 1.2rem;
+    }
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 700; line-height: 1.1;
+      margin-bottom: 1.4rem;
+      letter-spacing: -0.02em;
+    }
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      font-size: 1.05rem; color: var(--muted);
+      max-width: 520px; margin-bottom: 2.2rem; line-height: 1.8;
+    }
+    .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; padding: 0.75rem 1.6rem;
+      border-radius: 6px; font-weight: 600; font-size: 0.9rem;
+      text-decoration: none; transition: all 0.2s; cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--accent); color: #0A0E1A;
+    }
+    .btn-primary:hover { background: #33CFFF; }
+    .btn-outline {
+      border: 1px solid var(--border); color: var(--text);
+      background: transparent;
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* GRID DECORATION */
+    .hero::before {
+      content: '';
+      position: absolute; top: 0; right: -100px;
+      width: 550px; height: 550px;
+      background: radial-gradient(circle, rgba(0,194,255,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* SECTIONS */
+    section { padding: 5rem 2.5rem; max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 0.6rem;
+    }
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 700; margin-bottom: 3rem;
+      letter-spacing: -0.01em;
+    }
+    .divider {
+      border: none; border-top: 1px solid var(--border);
+      max-width: 1100px; margin: 0 auto;
+    }
+
+    /* ABOUT */
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 3rem; align-items: start;
+    }
+    .about-text p { color: var(--muted); margin-bottom: 1rem; line-height: 1.9; }
+    .skills-list { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
+    .skill-tag {
+      background: var(--tag-bg); border: 1px solid var(--border);
+      color: var(--accent); padding: 0.35rem 0.85rem;
+      border-radius: 4px; font-size: 0.8rem; font-weight: 500;
+    }
+
+    /* PROJECTS */
+    .projects-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .project-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 1.8rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .project-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .project-card-top {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      margin-bottom: 1rem;
+    }
+    .project-icon {
+      width: 40px; height: 40px; border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+    }
+    .project-links a {
+      color: var(--muted); text-decoration: none; font-size: 0.8rem;
+      border: 1px solid var(--border); padding: 0.3rem 0.7rem;
+      border-radius: 4px; transition: all 0.2s;
+    }
+    .project-links a:hover { color: var(--accent); border-color: var(--accent); }
+    .project-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.05rem; font-weight: 600; margin-bottom: 0.6rem;
+    }
+    .project-card p { color: var(--muted); font-size: 0.9rem; line-height: 1.7; margin-bottom: 1.2rem; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .project-tags span {
+      background: var(--tag-bg); color: var(--muted);
+      font-size: 0.75rem; padding: 0.25rem 0.6rem;
+      border-radius: 3px; border: 1px solid var(--border);
+    }
+
+    /* CERTIFICATIONS */
+    .certs-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.2rem;
+    }
+    .cert-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; padding: 1.4rem 1.6rem;
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .cert-badge {
+      font-size: 1.6rem; flex-shrink: 0;
+    }
+    .cert-card h4 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.9rem; font-weight: 600; margin-bottom: 0.2rem;
+    }
+    .cert-card p { color: var(--muted); font-size: 0.8rem; }
+    .cert-status {
+      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase; padding: 0.15rem 0.5rem;
+      border-radius: 3px; margin-top: 0.3rem; display: inline-block;
+    }
+    .cert-status.active { background: rgba(0,194,255,0.1); color: var(--accent); }
+    .cert-status.progress { background: rgba(123,97,255,0.1); color: var(--accent2); }
+
+    /* CONTACT */
+    .contact-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 3rem;
+      text-align: center; max-width: 600px; margin: 0 auto;
+    }
+    .contact-box h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.5rem; margin-bottom: 0.8rem;
+    }
+    .contact-box p { color: var(--muted); margin-bottom: 2rem; }
+    .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+
+    /* FOOTER */
+    footer {
+      text-align: center; padding: 2rem;
+      color: var(--muted); font-size: 0.82rem;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 700px) {
+      nav { padding: 1rem 1.2rem; }
+      .nav-links { gap: 1.2rem; }
+      .hero, section { padding-left: 1.2rem; padding-right: 1.2rem; }
+      .about-grid { grid-template-columns: 1fr; }
+      .contact-box { padding: 2rem 1.2rem; }
+    }
+  </style>
 </head>
-<body style="font-family: Arial; text-align:center; margin-top:50px;">
-    <h1>Hello Creating Communicators Toastmasters!</h1>
-    <p>This website is live from AWS Cloud 🚀</p>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <span class="nav-logo">DF</span>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#certifications">Certs</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-content">
+      <p class="hero-eyebrow">Cloud &amp; AI Security Engineer</p>
+      <h1>Hi, I'm <span>Danielle Felix</span></h1>
+      <p class="hero-sub">
+        I build secure, scalable cloud infrastructure on AWS — with a focus on AI/LLM security, threat detection, and hardened environments using Terraform, EKS, and native AWS security services.
+      </p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">View My Projects</a>
+        <a href="resume.pdf" class="btn btn-outline" target="_blank">Download Resume</a>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- ABOUT -->
+  <section id="about">
+    <p class="section-label">Background</p>
+    <h2 class="section-title">About Me</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          I'm a Cloud Infrastructure Architect with 4+ years of AWS experience, specializing in DevOps, security, and AI infrastructure. My background spans EKS cluster management, CI/CD pipeline design, IAM policy hardening, and infrastructure-as-code with Terraform.
+        </p>
+        <p>
+          I'm currently pivoting into AI Security — building hands-on projects that bridge cloud security controls with LLM deployment environments. My goal is to help organizations deploy AI safely, with the right guardrails in place from day one.
+        </p>
+        <p>
+          Previously worked as an Associate Cloud Infrastructure Architect at AWS and managed EKS clusters and ML workload pipelines at CloudSpace.
+        </p>
+      </div>
+      <div>
+        <p style="color:var(--muted); font-size:0.85rem; margin-bottom:1rem; font-weight:500; letter-spacing:0.05em; text-transform:uppercase;">Core Skills</p>
+        <div class="skills-list">
+          <span class="skill-tag">AWS</span>
+          <span class="skill-tag">Terraform</span>
+          <span class="skill-tag">EKS</span>
+          <span class="skill-tag">IAM</span>
+          <span class="skill-tag">Fargate</span>
+          <span class="skill-tag">Lambda</span>
+          <span class="skill-tag">GuardDuty</span>
+          <span class="skill-tag">Security Hub</span>
+          <span class="skill-tag">WAF</span>
+          <span class="skill-tag">EventBridge</span>
+          <span class="skill-tag">CI/CD</span>
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">CloudTrail</span>
+          <span class="skill-tag">Secrets Manager</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <p class="section-label">Work</p>
+    <h2 class="section-title">Featured Projects</h2>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-card-top">
+          <div class="project-icon">🔐</div>
+          <div class="project-links">
+            <a href="https://github.com/DanielleTchonla/secure-ai-inference-aws" target="_blank">GitHub →</a>
+          </div>
+        </div>
+        <h3>Secure AI Inference on AWS</h3>
+        <p>Hardened AWS environment hosting an LLM API endpoint. Includes WAF prompt injection rules, GuardDuty, Security Hub, least-privilege IAM, and full Terraform IaC.</p>
+        <div class="project-tags">
+          <span>AWS</span><span>Terraform</span><span>WAF</span><span>GuardDuty</span><span>Fargate</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-card-top">
+          <div class="project-icon">📊</div>
+          <div class="project-links">
+            <a href="https://github.com/DanielleTchonla/aiops-monitoring-platform" target="_blank">GitHub →</a>
+          </div>
+        </div>
+        <h3>AIOps Monitoring Platform</h3>
+        <p>Python Flask application on ECS Fargate with Grafana dashboards, Lambda-based anomaly detection, and full Terraform deployment for ML workload observability.</p>
+        <div class="project-tags">
+          <span>Python</span><span>ECS</span><span>Grafana</span><span>Lambda</span><span>Terraform</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-card-top">
+          <div class="project-icon">⚙️</div>
+          <div class="project-links">
+            <a href="https://github.com/DanielleTchonla/cloudinfra-cm" target="_blank">GitHub →</a>
+          </div>
+        </div>
+        <h3>Cloud Infrastructure CM</h3>
+        <p>GitLab-based CI/CD pipeline project for configuration management and incident tracking, built to bridge DevOps expertise into simulation and engineering environments.</p>
+        <div class="project-tags">
+          <span>GitLab CI</span><span>Terraform</span><span>Config Mgmt</span><span>DevOps</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- CERTIFICATIONS -->
+  <section id="certifications">
+    <p class="section-label">Credentials</p>
+    <h2 class="section-title">Certifications</h2>
+    <div class="certs-grid">
+
+      <div class="cert-card">
+        <div class="cert-badge">☁️</div>
+        <div>
+          <h4>AWS Solutions Architect Associate</h4>
+          <p>Amazon Web Services</p>
+          <span class="cert-status progress">Renewing</span>
+        </div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-badge">🛠️</div>
+        <div>
+          <h4>AWS SysOps Administrator Associate</h4>
+          <p>Amazon Web Services</p>
+          <span class="cert-status progress">Renewing</span>
+        </div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-badge">🔒</div>
+        <div>
+          <h4>AWS Security Specialty</h4>
+          <p>Amazon Web Services</p>
+          <span class="cert-status progress">In Progress</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <p class="section-label">Get In Touch</p>
+    <h2 class="section-title">Contact</h2>
+    <div class="contact-box">
+      <h3>Open to new opportunities</h3>
+      <p>I'm actively looking for Cloud Security and AI Security roles. Feel free to reach out — I'd love to connect.</p>
+      <div class="contact-links">
+        <a href="felixdaniellet@gmail.com" class="btn btn-primary">Send Email</a>
+        <a href="https://linkedin.com/in/danielle-felix1/" class="btn btn-outline" target="_blank">LinkedIn</a>
+        <a href="https://github.com/DanielleTchonla" class="btn btn-outline" target="_blank">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Danielle Felix · Built with HTML &amp; hosted on GitHub Pages</p>
+  </footer>
+
 </body>
 </html>
+
